@@ -1,0 +1,24 @@
+awk '{print $1, $2-50, $3+50, $4}' DOC-001520-Exome-IVDR-hg38-targets-v1.0.0.bed > DOC-001520-Exome-IVDR-hg38-targets-v1.0.0+-50.bed
+sort -k1,1 -k2,2n   DOC-001520-Exome-IVDR-hg38-targets-v1.0.0+-50.bed > DOC-001520-Exome-IVDR-hg38-targets-v1.0.0+-50.sorted.bed
+bedtools merge -i DOC-001520-Exome-IVDR-hg38-targets-v1.0.0+-50.sorted.bed -c 4 -o distinct > DOC-001520-Exome-IVDR-hg38-targets-v1.0.0+-50.sorted.merged.bed
+
+awk '{print $1, $2+30, $3-30, $4}' DOC-001520-Exome-IVDR-hg38-targets-v1.0.0+-50.sorted.merged.bed > DOC-001520-Exome-IVDR-hg38-targets-v1.0.0+-20.sorted.merged.bed
+
+***********************************************************
+awk 'BEGIN{FS=OFS="\t"} {
+    n=split($4,a,",");
+    out="";
+    for(i=1;i<=n;i++)
+        if(a[i] !~ /^(ENSG|NM_|NR_|ClinID-|XR_|XM_|CCDS)/)
+            out=out (out=="" ? "" : ",") a[i];
+    $4=out;
+    print
+}' DOC-001520-Exome-IVDR-hg38-targets-V1.0.0.bed > DOC-001520-Exome-IVDR-hg38-targets-V1.0.0.-upravanazvu.bed
+
+awk '{print $1, $2-20, $3+20, $4}' DOC-001520-Exome-IVDR-hg38-targets-V1.0.0.-upravanazvu.bed > DOC-001520-Exome-IVDR-hg38-targets-V1.0.0.-upravanazvu+-20.bed
+sort -k1,1 -k2,2n DOC-001520-Exome-IVDR-hg38-targets-V1.0.0.-upravanazvu+-20.bed > DOC-001520-Exome-IVDR-hg38-targets-V1.0.0.-upravanazvu+-20.sorted.bed
+
+zamenim mezeru za tab a vymazu chrM
+chrM    1       16569   MT-ATP6,MT-ND1,MT-ND3,MT-RNR2,MT-CO2,MT-TG,MT-TM,MT-TI,MT-TS2,MT-TE,MT-TS1,MT-TA,MT-RNR1,MT-TN,MT-TF,MT-TK,MT-ATP8,MT-TH,MT-TD,MT-TV,MT-ND5,MT-ND2,MT-TC,MT-ND6,MT-ND4,MT-CYB,MT-TL1,MT-TY,MT-TL2,MT-CO3,MT-TQ,MT-ND4L,MT-TR,MT-TP,MT-CO1,MT-TW,MT-TT
+
+bedtools merge -i DOC-001520-Exome-IVDR-hg38-targets-V1.0.0.-upravanazvu+-20.sorted.bed -c 4 -o distinct >  DOC-001520-Exome-IVDR-hg38-targets-V1.0.0.-upravanazvu+-20.sorted.merged.bed
