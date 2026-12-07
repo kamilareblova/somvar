@@ -176,7 +176,7 @@ process ANOTACE_annovar1 {
         source activate bcftoolsbgziptabix
         echo ANOTACE $name
 
-        ${params.annovar} -vcfinput ${name}.norm.mutect.vcf.gz ${params.annovardb}  -buildver hg38 -protocol refGeneWithVer,ensGene,1000g2015aug_all,1000g2015aug_eur,exac03nontcga,avsnp150,clinvar_20250721,dbnsfp41c,gnomad41_exome,gnomad41_genome,cosmic70,revel,GTEx_v8_eQTL \
+        ${params.annovar} -vcfinput ${name}.norm.mutect.vcf.gz ${params.annovardb}  -buildver hg38 -protocol refGeneWithVer,ensGene,1000g2015aug_all,1000g2015aug_eur,exac03nontcga,avsnp150,clinvar_20260829,dbnsfp41c,gnomad41_exome,gnomad41_genome,cosmic70,revel,GTEx_v8_eQTL \
         -operation gx,g,f,f,f,f,f,f,f,f,f,f,f -nastring . -otherinfo -polish -xreffile ${params.gene_fullxref.txt} -arg '-splicing 50 -exonicsplicing',,,,,,,,,,,, --remove
         bgzip ${name}.norm.mutect.vcf.gz.hg38_multianno.vcf
         tabix ${name}.norm.mutect.vcf.gz.hg38_multianno.vcf.gz
